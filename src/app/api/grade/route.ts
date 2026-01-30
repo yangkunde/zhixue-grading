@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
 - 对于部分正确的答案，按照评分标准给相应的分数
 - 空白或未作答得0分`;
 
-    const messages = [
+    const messages: any[] = [
       {
         role: 'system',
         content: systemPrompt,
