@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检查油猴脚本配置</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2196F3;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+        }
+        .step {
+            background: #E3F2FD;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #2196F3;
+        }
+        .step h2 {
+            margin-top: 0;
+            color: #1976D2;
+        }
+        .step ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .step li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .code {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .warning {
+            background: #FFF3E0;
+            color: #E65100;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #FF9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 如何查看油猴脚本的 API 配置</h1>
+
+        <div class="step">
+            <h2>第 1 步：打开油猴插件</h2>
+            <ul>
+                <li>在浏览器右上角找到 Tampermonkey 图标（黑色带两个红色圆点）</li>
+                <li>点击图标</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h2>第 2 步：找到阅卷脚本</h2>
+            <ul>
+                <li>在弹出菜单中，点击 "管理面板"</li>
+                <li>在脚本列表中找到 <span class="highlight">"洋洋得意智障阅卷"</span></li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h2>第 3 步：编辑脚本</h2>
+            <ul>
+                <li>点击脚本旁边的 <span class="highlight">"编辑"</span> 按钮</li>
+                <li>会打开一个代码编辑器</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h2>第 4 步：找到 API 配置</h2>
+            <p>在代码中搜索（按 Ctrl+F 搜索）：</p>
+            <div class="code">apiBaseUrl</div>
+            <p>你会看到类似这样的代码：</p>
+            <div class="code">const CONFIG = {<br>
+    apiBaseUrl: '<span class="highlight">这里是什么？</span>',<br>
+    defaultModel: 'doubao-seed-1-6-vision-250815',<br>
+    selectionBoxColor: '#2196F3',<br>
+    scoreColor: '#9C27B0',<br>
+};</div>
+        </div>
+
+        <div class="step">
+            <h2>第 5 步：复制 API 地址</h2>
+            <p>把 <span class="highlight">apiBaseUrl</span> 后面的值复制下来，它可能是：</p>
+            <ul>
+                <li><code>http://localhost:5000/api</code> - 需要本地运行服务</li>
+                <li><code>http://xxx.xxx.xxx.xxx:5000/api</code> - 远程服务地址</li>
+                <li><code>https://xxx.com/api</code> - 其他地址</li>
+            </ul>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ 重要提示</h3>
+            <p>请把找到的 <span class="highlight">apiBaseUrl</span> 的值复制给我，我会根据情况给你提供解决方案。</p>
+        </div>
+
+        <div class="success">
+            <h3>💡 如果你看到的是 http://localhost:5000/api</h3>
+            <p>这说明脚本配置的是本地服务，但你的电脑上没有运行服务。</p>
+            <p><strong>解决方案：</strong>我可以帮你部署到云端，然后你只需要修改这个 API 地址。</p>
+        </div>
+    </div>
+</body>
+</html>

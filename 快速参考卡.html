@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部署快速参考卡</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            border-left: 5px solid #2196F3;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #1976D2;
+            font-size: 20px;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+        }
+        .step-number {
+            background: #2196F3;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .step-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .important {
+            background: #FFF3E0;
+            border-left: 5px solid #FF9800;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .important h3 {
+            margin-top: 0;
+            color: #E65100;
+        }
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .link-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #E0E0E0;
+            text-decoration: none;
+            color: #333;
+            display: block;
+            transition: all 0.3s;
+        }
+        .link-box:hover {
+            border-color: #2196F3;
+            background: #E3F2FD;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+        }
+        .link-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2196F3;
+        }
+        .link-url {
+            font-size: 12px;
+            color: #999;
+        }
+        .checklist {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #E0E0E0;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+        }
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+        .success {
+            background: #E8F5E9;
+            border-left: 5px solid #4CAF50;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .success h2 {
+            margin-top: 0;
+            color: #2E7D32;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>🚀 部署快速参考卡</h1>
+            <p>智学网阅卷系统 - Vercel 免费部署</p>
+        </div>
+
+        <div class="content">
+            <div class="links">
+                <a href="https://github.com/signup" target="_blank" class="link-box">
+                    <div class="link-title">📦 注册 GitHub</div>
+                    <div class="link-url">https://github.com/signup</div>
+                </a>
+                <a href="https://vercel.com/signup" target="_blank" class="link-box">
+                    <div class="link-title">☁️ 注册 Vercel</div>
+                    <div class="link-url">https://vercel.com/signup</div>
+                </a>
+                <a href="https://vercel.com/new" target="_blank" class="link-box">
+                    <div class="link-title">🎯 创建新项目</div>
+                    <div class="link-url">https://vercel.com/new</div>
+                </a>
+            </div>
+
+            <div class="section">
+                <h2>📝 部署步骤</h2>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">注册 GitHub 账号</div>
+                        <div class="step-desc">访问 github.com/signup，免费注册一个账号</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">创建 GitHub 仓库</div>
+                        <div class="step-desc">新建仓库，命名为 zhixue-grading，上传所有项目文件</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">连接 Vercel</div>
+                        <div class="step-desc">使用 GitHub 账号登录 Vercel，导入刚才的仓库</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">等待部署完成</div>
+                        <div class="step-desc">大约需要 2-5 分钟，自动构建和部署</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">获取 API 地址</div>
+                        <div class="step-desc">复制 Vercel 提供的域名，添加 /api/grade 后缀</div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">修改油猴脚本</div>
+                        <div class="step-desc">把 apiBaseUrl 改成新的云端 API 地址</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="important">
+                <h3>⚠️ 关键提醒</h3>
+                <ul>
+                    <li><strong>必须上传</strong>：package.json、src/ 文件夹、.coze 文件</li>
+                    <li><strong>API 地址格式</strong>：https://你的域名.vercel.app/api/grade</li>
+                    <li><strong>使用 https://</strong>，不是 http://</li>
+                    <li><strong>油猴脚本修改后要保存</strong>（Ctrl + S）</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>✅ 部署清单</h2>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1">注册 GitHub 账号</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2">创建 GitHub 仓库并上传文件</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3">注册并登录 Vercel</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4">在 Vercel 导入项目并部署</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5">获取 API 地址</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check6">
+                        <label for="check6">修改油猴脚本的 API 地址</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check7">
+                        <label for="check7">在智学网测试阅卷功能</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success">
+                <h2>🎉 完成后</h2>
+                <p>你的阅卷系统将运行在云端，任何设备都能访问！</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 保存复选框状态到 localStorage
+        document.querySelectorAll('.checklist-item input').forEach(checkbox => {
+            // 恢复之前的状态
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+
+            // 保存状态
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html>
